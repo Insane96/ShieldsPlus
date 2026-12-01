@@ -44,5 +44,9 @@
   "rune.shieldsplus.fast_recovery.description": "Reduces cooldown",
   "rune.shieldsplus.fast_recovery.info": "Cooldown reduction: %s%%",
   "rune.shieldsplus.celestial_guardian": "Celestial Guardian",
-  "rune.shieldsplus.celestial_guardian.description": "Getting killed while blocking will give an absorption effect and keep you alive"
+  "rune.shieldsplus.celestial_guardian.description": "Getting killed while blocking will give an absorption effect and keep you alive",
+
+  "emi.info.shieldsplus.shields": "Shields block a fixed amount of damage per hit, shown in their tooltip, and the rest goes through. They only block attacks from the front, and Axes disable them for a moment.",
+  "emi.info.shieldsplus.shields.cooldown": "A shield can stay lifted only for a limited time, then it goes on cooldown, longer the more it was lifted. Raising it right before being hit is a parry, which blocks more damage.",
+  "emi.info.shieldsplus.shields.crouch": "With a shield in the off hand, crouch to block. You can attack while crouch blocking, but each attack puts the shield on cooldown for a moment."
 }

@@ -1,0 +1,17 @@
+{
+    "type": "emi:info",
+    "stacks": [
+        "item:shieldsplus:wooden_shield",
+        "item:shieldsplus:stone_shield",
+        "item:shieldsplus:copper_shield",
+        "item:shieldsplus:iron_shield",
+        "item:shieldsplus:golden_shield",
+        "item:shieldsplus:diamond_shield",
+        "item:shieldsplus:netherite_shield"
+    ],
+    "text": [
+        "emi.info.shieldsplus.shields",
+        "emi.info.shieldsplus.shields.cooldown",
+        "emi.info.shieldsplus.shields.crouch"
+    ]
+}
