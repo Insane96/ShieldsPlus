@@ -1,4 +1,4 @@
-# Upcoming
+# 2.3.1.1
 * Fixed banners not being applicable to shields
 
 # 2.3.1.0
