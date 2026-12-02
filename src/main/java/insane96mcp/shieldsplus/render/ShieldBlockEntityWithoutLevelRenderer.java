@@ -21,6 +21,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.model.pipeline.VertexConsumerWrapper;
 
 public class ShieldBlockEntityWithoutLevelRenderer extends BlockEntityWithoutLevelRenderer {
 
@@ -67,7 +68,12 @@ public class ShieldBlockEntityWithoutLevelRenderer extends BlockEntityWithoutLev
         if (hasBanner) {
             DyeColor baseColor = itemStack.getOrDefault(DataComponents.BASE_COLOR, DyeColor.WHITE);
             BannerPatternLayers patterns = itemStack.getOrDefault(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY);
-            BannerRenderer.renderPatterns(poseStack, bufferSource, packedLight, packedOverlay, this.shieldModel.plate(), material, false, baseColor, patterns, itemStack.hasFoil());
+            // With the glint, Sodium renders the base with vanilla's vertex code but the patterns with its own, whose rounding differs, causing z-fighting.
+            // Sodium doesn't optimize wrapped consumers, so this makes every layer use vanilla's
+            MultiBufferSource patternBufferSource = itemStack.hasFoil()
+                ? renderType -> new VertexConsumerWrapper(bufferSource.getBuffer(renderType)) {}
+                : bufferSource;
+            BannerRenderer.renderPatterns(poseStack, patternBufferSource, packedLight, packedOverlay, this.shieldModel.plate(), material, false, baseColor, patterns, itemStack.hasFoil());
         } else {
             this.shieldModel.plate().render(poseStack, vertexconsumer, packedLight, packedOverlay);
         }

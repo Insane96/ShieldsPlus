@@ -1,3 +1,6 @@
+# 2.3.1.2
+* Fixed z-fighting on enchanted shields with a banner when Sodium is installed
+
 # 2.3.1.1
 * Fixed banners not being applicable to shields
 
