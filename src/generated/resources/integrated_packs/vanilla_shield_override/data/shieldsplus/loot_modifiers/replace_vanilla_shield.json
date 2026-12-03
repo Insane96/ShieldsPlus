@@ -1,0 +1,7 @@
+{
+  "type": "insanelib:replace_loot",
+  "conditions": [],
+  "item_to_replace": "minecraft:shield",
+  "keep_durability": true,
+  "new_item": "shieldsplus:iron_shield"
+}

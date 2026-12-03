@@ -3,6 +3,7 @@ package insane96mcp.shieldsplus;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.logging.LogUtils;
 import insane96mcp.insanelib.setup.ILModConfig;
+import insane96mcp.shieldsplus.data.provider.*;
 import insane96mcp.shieldsplus.module.RuneCompat;
 import insane96mcp.shieldsplus.module.SPRunes;
 import insane96mcp.shieldsplus.render.ShieldBlockEntityWithoutLevelRenderer;
@@ -14,6 +15,11 @@ import insane96mcp.shieldsplus.setup.client.Client;
 import insane96mcp.shieldsplus.world.item.enchantment.LightweightEnchantmentEffect;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -25,11 +31,15 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import org.slf4j.Logger;
 
 import javax.annotation.Nullable;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 
 @Mod(ShieldsPlus.MOD_ID)
 public class ShieldsPlus
@@ -55,6 +65,7 @@ public class ShieldsPlus
         SPRecipeSerializers.RECIPE_SERIALIZERS.register(modEventBus);
         SPSoundEvents.SOUND_EVENTS.register(modEventBus);
         modEventBus.addListener(this::preInit);
+        modEventBus.addListener(ShieldsPlus::gatherData);
         NeoForge.EVENT_BUS.register(this);
 
         if (RuneCompat.isLoaded())
@@ -74,6 +85,34 @@ public class ShieldsPlus
 
     public void preInit(FMLCommonSetupEvent event) {
 
+    }
+
+    public static void gatherData(GatherDataEvent event) {
+        //The minecraft namespace is needed to override Thorns, only the enchantments in the provider are generated
+        event.createDatapackRegistryObjects(new RegistrySetBuilder().add(Registries.ENCHANTMENT, SPEnchantmentProvider::bootstrap), Set.of(MOD_ID, ResourceLocation.DEFAULT_NAMESPACE));
+        DataGenerator generator = event.getGenerator();
+        PackOutput output = generator.getPackOutput();
+        CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
+        ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
+        generator.addProvider(event.includeServer(),
+                new SPItemTagProvider(output, lookupProvider, MOD_ID, existingFileHelper));
+        generator.addProvider(event.includeServer(),
+                new SPEnchantmentTagProvider(output, lookupProvider, MOD_ID, existingFileHelper));
+        generator.addProvider(event.includeServer(),
+                new SPRecipeProvider(output, lookupProvider));
+        generator.addProvider(event.includeServer(),
+                new SPDataMapProvider(output, lookupProvider));
+        VanillaShieldOverrideProviders.addProviders(
+                generator.getPackGenerator(event.includeServer(), "Vanilla Shield Override", "integrated_packs/vanilla_shield_override"),
+                lookupProvider, existingFileHelper);
+        generator.addProvider(event.includeClient(),
+                new SPLanguageProvider(output));
+        generator.addProvider(event.includeClient(),
+                new SPItemModelProvider(output, existingFileHelper));
+        generator.addProvider(event.includeClient(),
+                new SPSoundDefinitionsProvider(output, existingFileHelper));
+        generator.addProvider(event.includeClient(),
+                new SPEmiInfoProvider(output));
     }
 
     public static ResourceLocation id(String path) {
