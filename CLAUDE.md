@@ -8,7 +8,7 @@ Most of Insane96's mods (including InsaneLib) have their source checked out as s
 
 ## Project Overview
 
-**Shields+** is a NeoForge mod for Minecraft 1.21.1 that overhauls shield mechanics: tiered shields (wooden/stone/copper/iron/golden/diamond/netherite), fixed-damage blocking, blocking time limits with cooldowns, crouching-to-block, reduced shield disable duration, a configurable blocking angle, parrying, and custom shield-only enchantments.
+**Shields+** is a NeoForge mod for Minecraft 1.21.1 that overhauls shield mechanics: tiered shields (wooden/stone/copper/iron/golden/diamond/netherite), fixed-damage blocking, a short cooldown when lowering the shield, crouching-to-block, reduced shield disable duration, a configurable blocking angle, parrying, and custom shield-only enchantments.
 
 - Mod ID: `shieldsplus`
 - NeoForge version: 21.1.230
@@ -72,11 +72,10 @@ Use MixinExtras injectors (`@ModifyExpressionValue`, `@WrapOperation`, `@WrapWit
 
 ### Item Registration
 
-`SPItems` registers seven `SPShieldItem` instances (wooden, stone, copper, iron, golden, diamond, netherite) via `DeferredRegister`. The copper shield is not craftable in survival by default — it's enabled by mods like Insane Survival Overhaul (formerly Iguana Tweaks Reborn). Each shield carries its stats (`damageBlocked`, `blockingTime`, `cooldown`) as data components defined in `SPDataComponents` (three `Float` components: `blocked_damage`, `blocking_time`, `cooldown`).
+`SPItems` registers seven `SPShieldItem` instances (wooden, stone, copper, iron, golden, diamond, netherite) via `DeferredRegister`. The copper shield is not craftable in survival by default — it's enabled by mods like Insane Survival Overhaul (formerly Iguana Tweaks Reborn). Each shield carries its only stat, `damageBlocked`, as the `blocked_damage` `Float` data component defined in `SPDataComponents`. There's no blocking time limit: shields can stay lifted indefinitely.
 
 `SPShieldItem` extends vanilla `ShieldItem` and overrides:
-- `getUseDuration` — drives the blocking time limit
-- `finishUsingItem` / `onStopUsing` — applies cooldown proportional to time blocked
+- `onStopUsing` — applies the short flat `lowerShieldCooldown` when the shield is lowered (anti parry-spam), unless it's already on cooldown
 - `appendHoverText` — shows stats in tooltip when features are enabled
 - `isValidRepairItem` — uses the per-shield `repairIngredient`
 

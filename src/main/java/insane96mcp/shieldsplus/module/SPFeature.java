@@ -49,10 +49,8 @@ public class SPFeature extends Feature {
     public static Boolean blockWithCrouch = true;
     @Config(description = "When crouch blocking, after attacking, how many seconds will the shield be in cooldown for?")
     public static Double blockWithCrouchExposure = 0.35d;
-    @Config(description = "If true, shields can be lifted only for a certain amount of time and will go on cooldown.")
-    public static Boolean liftedAndCooldown = true;
-    @Config(min = 0, max = 1, description = "When shields go on cooldown, the time is given by how much time the shield has been blocking. This defines the minimum cooldown in percentage for the shield to go on cooldown (e.g. if you just block for a few ticks, the cooldown will be 30% of the shield's cooldown).")
-    public static Double minCooldown = 0.3d;
+    @Config(min = 0d, description = "How many seconds will the shield be in cooldown for after it's lowered? Prevents spamming the shield to parry every hit. Set to 0 to disable.")
+    public static Double lowerShieldCooldown = 0.35d;
     //TODO Send back arrows with stronger force if parried
     @Config(min = 0, description = "How many seconds after lifting a shield to make a parry count as such")
     public static Double parry$window = 0.1d;

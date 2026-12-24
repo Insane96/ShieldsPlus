@@ -15,7 +15,7 @@ import java.util.concurrent.CompletableFuture;
  */
 public class SPEmiInfoProvider implements DataProvider {
     public static final String SHIELDS = "emi.info.shieldsplus.shields";
-    public static final String SHIELDS_COOLDOWN = "emi.info.shieldsplus.shields.cooldown";
+    public static final String SHIELDS_PARRY = "emi.info.shieldsplus.shields.parry";
     public static final String SHIELDS_CROUCH = "emi.info.shieldsplus.shields.crouch";
 
     private final PackOutput.PathProvider pathProvider;
@@ -32,7 +32,7 @@ public class SPEmiInfoProvider implements DataProvider {
 
         JsonArray text = new JsonArray();
         text.add(SHIELDS);
-        text.add(SHIELDS_COOLDOWN);
+        text.add(SHIELDS_PARRY);
         text.add(SHIELDS_CROUCH);
 
         JsonObject json = new JsonObject();

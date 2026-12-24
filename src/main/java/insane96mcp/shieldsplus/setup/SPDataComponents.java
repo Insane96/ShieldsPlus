@@ -17,16 +17,4 @@ public class SPDataComponents {
                     .persistent(Codec.FLOAT)
                     .networkSynchronized(ByteBufCodecs.FLOAT)
                     .build());
-
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Float>> BLOCKING_TIME =
-            DATA_COMPONENTS.register("blocking_time", () -> DataComponentType.<Float>builder()
-                    .persistent(Codec.FLOAT)
-                    .networkSynchronized(ByteBufCodecs.FLOAT)
-                    .build());
-
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Float>> COOLDOWN =
-            DATA_COMPONENTS.register("cooldown", () -> DataComponentType.<Float>builder()
-                    .persistent(Codec.FLOAT)
-                    .networkSynchronized(ByteBufCodecs.FLOAT)
-                    .build());
 }

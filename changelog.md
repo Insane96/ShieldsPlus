@@ -1,3 +1,8 @@
+# Upcoming
+* Shields no longer have a limit on how long they can stay lifted, and no longer go on a cooldown that depends on how long they were lifted
+  * Lowering a shield now puts it on a short cooldown (0.35s), the same as attacking while crouch blocking, so it can't be spammed to parry every hit
+  * Shields' tooltips no longer show the time lifted and cooldown
+
 # 2.3.1.3
 * Fixed missing names for shields with a banner
 * Fixed Wooden and Stone Shield recipes being unlocked by picking up any item

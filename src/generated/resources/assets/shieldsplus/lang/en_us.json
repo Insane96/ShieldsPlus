@@ -1,7 +1,7 @@
 {
   "emi.info.shieldsplus.shields": "Shields block a fixed amount of damage per hit, shown in their tooltip, and the rest goes through. They only block attacks from the front, and Axes disable them for a moment.",
-  "emi.info.shieldsplus.shields.cooldown": "A shield can stay lifted only for a limited time, then it goes on cooldown, longer the more it was lifted. Raising it right before being hit is a parry, which blocks more damage.",
   "emi.info.shieldsplus.shields.crouch": "With a shield in the off hand, crouch to block. You can attack while crouch blocking, but each attack puts the shield on cooldown for a moment.",
+  "emi.info.shieldsplus.shields.parry": "Raising the shield right before being hit is a parry, which blocks more damage. Lowering the shield puts it on cooldown for a moment.",
   "enchantment.shieldsplus.ablaze": "Ablaze",
   "enchantment.shieldsplus.ablaze.desc": "Sets attackers on fire",
   "enchantment.shieldsplus.aegis": "Aegis",
@@ -155,8 +155,6 @@
   "rune.shieldsplus.reinforced": "Reinforced",
   "rune.shieldsplus.reinforced.description": "Increases damage blocked",
   "rune.shieldsplus.reinforced.info": "Damage blocked: +%s%%",
-  "shieldsplus.blocking_time": "%ss lifted",
-  "shieldsplus.cooldown": "%ss cooldown",
   "shieldsplus.damage_blocked": "%s damage blocked",
   "shieldsplus.subtitle.celestial_guardian": "Celestial Guardian activates"
 }

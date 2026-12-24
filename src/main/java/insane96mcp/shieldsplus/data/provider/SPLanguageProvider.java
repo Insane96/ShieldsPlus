@@ -26,8 +26,6 @@ public class SPLanguageProvider extends LanguageProvider {
             addShield(shield.get(), toName(shield.getId().getPath()));
 
         add(SPShieldItem.DAMAGE_BLOCKED, "%s damage blocked");
-        add(SPShieldItem.BLOCKING_TIME, "%ss lifted");
-        add(SPShieldItem.COOLDOWN, "%ss cooldown");
 
         addEnchantment(SPEnchantments.RECOIL, "Recoil", "Increases knockback when blocking");
         addEnchantment(SPEnchantments.REINFORCED, "Reinforced", "Increases damage blocked");
@@ -55,7 +53,7 @@ public class SPLanguageProvider extends LanguageProvider {
         add(SPSoundDefinitionsProvider.CELESTIAL_GUARDIAN_SUBTITLE, "Celestial Guardian activates");
 
         add(SPEmiInfoProvider.SHIELDS, "Shields block a fixed amount of damage per hit, shown in their tooltip, and the rest goes through. They only block attacks from the front, and Axes disable them for a moment.");
-        add(SPEmiInfoProvider.SHIELDS_COOLDOWN, "A shield can stay lifted only for a limited time, then it goes on cooldown, longer the more it was lifted. Raising it right before being hit is a parry, which blocks more damage.");
+        add(SPEmiInfoProvider.SHIELDS_PARRY, "Raising the shield right before being hit is a parry, which blocks more damage. Lowering the shield puts it on cooldown for a moment.");
         add(SPEmiInfoProvider.SHIELDS_CROUCH, "With a shield in the off hand, crouch to block. You can attack while crouch blocking, but each attack puts the shield on cooldown for a moment.");
     }
 
