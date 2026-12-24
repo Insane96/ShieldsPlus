@@ -44,6 +44,7 @@ All gameplay logic lives in `SPFeature` (`module/SPFeature.java`), which extends
 Notable mechanics driven from `SPFeature`:
 - **Blocking angle** — `blockingAngle` (config, default 100°, vanilla is 180°) defines the frontal arc in which an attack can be blocked; enforced in `LivingEntityMixin#shieldsPlus$blockingAngleThreshold`.
 - **Parry** — blocking within `parry$window` seconds (default 0.1s) of starting to use the shield multiplies blocked damage by `1 + parry$bonusDamageBlocked`, handled in `SPFeature#onShieldBlock`.
+- **Hunger drain** — lifting a shield adds `exhaustion$onLift` exhaustion (`onShieldLift`, on `LivingEntityUseItemEvent.Start` at lowest priority so cancelled uses don't count) and keeping it lifted adds `exhaustion$perSecondLifted` per second (`onPlayerTick`).
 - **Crouch-blocking** — starts/stops blocking with the offhand item based on crouch state (`onPlayerTick`), and attacking while crouch-blocking puts the shield on a short cooldown (`onPlayerAttack`) instead of the vanilla windup penalty.
 
 ### Enchantments

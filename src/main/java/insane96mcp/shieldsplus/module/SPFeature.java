@@ -23,10 +23,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -56,6 +58,10 @@ public class SPFeature extends Feature {
     public static Double parry$window = 0.1d;
     @Config(min = 0, description = "How much more damage (in percentage) is blocked if the player lifts the shield as soon as it's about to take damage?")
     public static Double parry$bonusDamageBlocked = 1d;
+    @Config(min = 0d, description = "Exhaustion added to the player when lifting a shield. For reference, attacking adds 0.1 exhaustion and 4 exhaustion consume one hunger point.")
+    public static Double exhaustion$onLift = 0.25d;
+    @Config(min = 0d, description = "Exhaustion added to the player per second while holding a shield lifted. For reference, sprinting adds roughly 0.56 exhaustion per second.")
+    public static Double exhaustion$perSecondLifted = 0.1d;
 
     @Config(description = "If true, enables a data pack that overrides the vanilla shield recipe with the mod's iron one.")
     public static Boolean overrideVanillaShieldRecipe = true;
@@ -143,10 +149,27 @@ public class SPFeature extends Feature {
         }
     }
 
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onShieldLift(LivingEntityUseItemEvent.Start event) {
+        if (!this.isEnabled()
+                || exhaustion$onLift <= 0d
+                || event.getDuration() <= 0
+                || !(event.getEntity() instanceof Player player)
+                || !event.getItem().canPerformAction(ItemAbilities.SHIELD_BLOCK))
+            return;
+
+        player.causeFoodExhaustion(exhaustion$onLift.floatValue());
+    }
+
     @SubscribeEvent
     public void onPlayerTick(PlayerTickEvent.Pre event) {
         if (!this.isEnabled())
             return;
+
+        if (exhaustion$perSecondLifted > 0d
+                && event.getEntity().isUsingItem()
+                && event.getEntity().getUseItem().canPerformAction(ItemAbilities.SHIELD_BLOCK))
+            event.getEntity().causeFoodExhaustion(exhaustion$perSecondLifted.floatValue() / 20f);
 
         if (canBlockWithCrouch(event.getEntity())
                 && !event.getEntity().isUsingItem()
