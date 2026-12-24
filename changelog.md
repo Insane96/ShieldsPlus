@@ -1,3 +1,16 @@
+# 2.3.1.3
+* Fixed missing names for shields with a banner
+* Fixed Wooden and Stone Shield recipes being unlocked by picking up any item
+* Fixed Thorns not being applicable to armor
+* Fixed missing subtitle for the Celestial Guardian sound
+* Shields are now in the equipment tab of the recipe book
+
+# 2.3.1.2
+* Fixed z-fighting on enchanted shields with a banner when Sodium is installed
+
+# 2.3.1.1
+* Fixed banners not being applicable to shields
+
 # 2.3.1.0
 * Removed the Ablaze Rune, Rune Enchanting's Flame Rune now applies to shields and does the same
   * Existing Ablaze Runes are converted to Flame

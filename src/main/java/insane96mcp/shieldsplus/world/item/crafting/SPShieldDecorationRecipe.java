@@ -1,11 +1,11 @@
 package insane96mcp.shieldsplus.world.item.crafting;
 
 import insane96mcp.shieldsplus.setup.SPRecipeSerializers;
+import insane96mcp.shieldsplus.world.item.SPShieldItem;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.BannerItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
@@ -33,7 +33,7 @@ public class SPShieldDecorationRecipe extends CustomRecipe {
 
                     itemstack1 = itemstack2;
                 } else {
-                    if (!itemstack2.is(Items.SHIELD)) {
+                    if (!(itemstack2.getItem() instanceof SPShieldItem)) {
                         return false;
                     }
 
@@ -63,7 +63,7 @@ public class SPShieldDecorationRecipe extends CustomRecipe {
             if (!itemstack2.isEmpty()) {
                 if (itemstack2.getItem() instanceof BannerItem) {
                     itemstack = itemstack2;
-                } else if (itemstack2.is(Items.SHIELD)) {
+                } else if (itemstack2.getItem() instanceof SPShieldItem) {
                     itemstack1 = itemstack2.copy();
                 }
             }
